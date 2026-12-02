@@ -10,15 +10,15 @@ description = "music.curate as lemonfiber's music curators' adapters answer it"
 publish = false
 
 [dependencies]
-adapter-kit-servarr = { git = "https://github.com/lemonfiber/adapter-kit-servarr", rev = "fbe57258237544f2c1c3429dfaf063ef1cd41cfd" }
+adapter-kit-servarr = { git = "https://github.com/lemonfiber/adapter-kit-servarr", rev = "6e8ff4d604b5c32d219742081ed7c0bc944b3eb4" }
 async-trait = "0.1"
-lemonfiber-adapter-kit = { git = "https://github.com/lemonfiber/lemonfiber", rev = "98bd419bed917ea8b3569dea33d7482bcd16eb7c" }
-lemonfiber-ports = { git = "https://github.com/lemonfiber/lemonfiber", rev = "98bd419bed917ea8b3569dea33d7482bcd16eb7c" }
+lemonfiber-adapter-kit = { git = "https://github.com/lemonfiber/lemonfiber", rev = "5a810335e9de588ccf8583e7ce6fd21e9082e8e5" }
+lemonfiber-ports = { git = "https://github.com/lemonfiber/lemonfiber", rev = "5a810335e9de588ccf8583e7ce6fd21e9082e8e5" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 [dev-dependencies]
-lemonfiber-fixtures = { git = "https://github.com/lemonfiber/lemonfiber", rev = "98bd419bed917ea8b3569dea33d7482bcd16eb7c" }
+lemonfiber-fixtures = { git = "https://github.com/lemonfiber/lemonfiber", rev = "5a810335e9de588ccf8583e7ce6fd21e9082e8e5" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints.rust]
