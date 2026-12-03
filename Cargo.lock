@@ -19,7 +19,7 @@ dependencies = [
 [[package]]
 name = "adapter-kit-servarr"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/adapter-kit-servarr?rev=6e8ff4d604b5c32d219742081ed7c0bc944b3eb4#6e8ff4d604b5c32d219742081ed7c0bc944b3eb4"
+source = "git+https://github.com/lemonfiber/adapter-kit-servarr?rev=99f762c416d8ebcd022b55206bd2c8ef9c6ca0d9#99f762c416d8ebcd022b55206bd2c8ef9c6ca0d9"
 dependencies = [
  "async-trait",
  "jiff",
@@ -672,7 +672,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-adapter-kit"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "async-trait",
  "axum",
@@ -695,7 +695,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-bundle"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "lemonfiber-manifest",
  "lemonfiber-platform",
@@ -708,7 +708,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-bundled"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "include_dir",
  "lemonfiber-bundle",
@@ -721,7 +721,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-conformance"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "async-trait",
  "lemonfiber-contract",
@@ -735,7 +735,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-contract"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "async-trait",
  "lemonfiber-ports",
@@ -748,7 +748,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-error"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "schemars",
  "serde",
@@ -757,7 +757,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-fixtures"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "async-trait",
  "base64",
@@ -774,7 +774,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-manifest"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "schemars",
  "serde",
@@ -786,7 +786,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-pinned"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "futures-util",
  "reqwest",
@@ -797,16 +797,18 @@ dependencies = [
 [[package]]
 name = "lemonfiber-platform"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "libc",
  "rustix",
+ "winapi-util",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
 name = "lemonfiber-ports"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "async-trait",
  "base64",
@@ -826,7 +828,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-random"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=5a810335e9de588ccf8583e7ce6fd21e9082e8e5#5a810335e9de588ccf8583e7ce6fd21e9082e8e5"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=89ced35713488e09cdfcc0ea43d72a281ac4843e#89ced35713488e09cdfcc0ea43d72a281ac4843e"
 dependencies = [
  "getrandom 0.4.3",
  "lemonfiber-ports",
@@ -917,9 +919,9 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "portable-atomic"
