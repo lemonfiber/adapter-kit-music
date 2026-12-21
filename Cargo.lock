@@ -19,7 +19,7 @@ dependencies = [
 [[package]]
 name = "adapter-kit-servarr"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/adapter-kit-servarr?rev=0de7832cebae3b4178224db45dc4afbbf05a66fb#0de7832cebae3b4178224db45dc4afbbf05a66fb"
+source = "git+https://github.com/lemonfiber/adapter-kit-servarr?rev=429a3ab2cd9b7573d08dc7c999402b279cd8a0d8#429a3ab2cd9b7573d08dc7c999402b279cd8a0d8"
 dependencies = [
  "async-trait",
  "jiff",
@@ -801,7 +801,7 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 [[package]]
 name = "lemonfiber-adapter-kit"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "async-trait",
  "axum",
@@ -824,7 +824,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-bundle"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "lemonfiber-manifest",
  "lemonfiber-platform",
@@ -837,7 +837,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-bundled"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "include_dir",
  "lemonfiber-bundle",
@@ -850,7 +850,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-conformance"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "async-trait",
  "lemonfiber-contract",
@@ -864,7 +864,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-contract"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "async-trait",
  "lemonfiber-ports",
@@ -877,7 +877,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-error"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "schemars",
  "serde",
@@ -886,7 +886,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-fixtures"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "async-trait",
  "base64",
@@ -905,7 +905,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-manifest"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "schemars",
  "serde",
@@ -917,7 +917,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-pinned"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "futures-util",
  "reqwest",
@@ -928,7 +928,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-platform"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "libc",
  "rustix",
@@ -939,7 +939,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-ports"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "async-trait",
  "base64",
@@ -959,7 +959,7 @@ dependencies = [
 [[package]]
 name = "lemonfiber-random"
 version = "0.19.2"
-source = "git+https://github.com/lemonfiber/lemonfiber?rev=08b979c163f621d539fb134e9886b3535a95667c#08b979c163f621d539fb134e9886b3535a95667c"
+source = "git+https://github.com/lemonfiber/lemonfiber?rev=d134cc7260343a1e851beae6153a90e01d67e262#d134cc7260343a1e851beae6153a90e01d67e262"
 dependencies = [
  "getrandom 0.4.3",
  "lemonfiber-ports",
