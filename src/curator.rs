@@ -254,6 +254,7 @@ fn album(found: Album) -> Candidate {
         format: None,
         state,
         reference: found.foreign_album_id,
+        approximate: false,
     }
 }
 
@@ -273,6 +274,7 @@ fn artist(found: Artist) -> Candidate {
         format: None,
         state,
         reference: found.foreign_artist_id,
+        approximate: false,
     }
 }
 
