@@ -153,10 +153,14 @@ async fn resource(
 fn decoded<T: serde::de::DeserializeOwned>(
     curator: &Curator,
     resource: Map<String, Value>,
-    what: &str,
+    what: &'static str,
 ) -> Result<T, Failure> {
-    serde_json::from_value(Value::Object(resource))
-        .map_err(|_| curator.refused(&format!("{what} could not be read")))
+    serde_json::from_value(Value::Object(resource)).map_err(|_| {
+        curator
+            .servarr
+            .endpoint()
+            .refused_in_parts(&[what, " could not be read"])
+    })
 }
 
 /// `artist` filed under the root folder and profiles `ask` names, wanted, taking

@@ -6,6 +6,7 @@
 use adapter_kit_servarr::client::Servarr;
 use async_trait::async_trait;
 use lemonfiber_adapter_kit::endpoint::form_encoded;
+use lemonfiber_adapter_kit::guarding::Part;
 use lemonfiber_ports::service::{
     AskedWith, Candidate, CandidateState, Candidates, Failure, MusicAsk, MusicCurating, MusicUnit,
     Profile,
@@ -127,8 +128,8 @@ impl Curator {
     }
 
     /// A refusal saying `detail`.
-    fn refused(&self, detail: &str) -> Failure {
-        self.servarr.endpoint().refused(detail)
+    fn refused(&self, detail: &'static str) -> Failure {
+        self.servarr.endpoint().refused_itself(detail)
     }
 }
 
@@ -196,7 +197,10 @@ impl MusicCurating for Curator {
     async fn request(&self, ask: &MusicAsk) -> Result<Candidate, Failure> {
         let with = self.profiles().await?;
         if !with.root_folders.contains(&ask.root_folder) {
-            return Err(self.refused("it holds no such root folder"));
+            return Err(self.servarr.endpoint().refused_saying(&[
+                Part::Own("it holds no root folder "),
+                Part::Asked(&ask.root_folder),
+            ]));
         }
         if !with.quality.iter().any(|one| one.id == ask.quality_profile) {
             return Err(self.refused("it holds no such quality profile"));
