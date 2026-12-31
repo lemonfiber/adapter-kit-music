@@ -131,6 +131,37 @@ pub struct Held {
     pub statistics: Option<Statistics>,
 }
 
+/// An artist Lidarr holds, as its list of the artists it holds says where they are filed.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Filed {
+    /// Lidarr's own id for them.
+    pub id: i64,
+    /// The folder everything of theirs is filed in.
+    pub path: String,
+}
+
+/// A file of a track Lidarr holds.
+#[derive(Debug, Clone, Deserialize)]
+pub struct TrackFile {
+    /// Where it is.
+    pub path: String,
+}
+
+/// What stands in a folder, as Lidarr reads it.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Contents {
+    /// Each folder directly in it.
+    #[serde(default)]
+    pub directories: Vec<Entry>,
+    /// Each file directly in it.
+    #[serde(default)]
+    pub files: Vec<Entry>,
+}
+
+/// One thing in a folder.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Entry {}
+
 /// A quality or metadata profile.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Named {
@@ -165,6 +196,14 @@ impl Album {
     #[must_use]
     pub fn whole(&self) -> bool {
         self.statistics.is_some_and(Statistics::whole)
+    }
+}
+
+impl Contents {
+    /// Whether nothing stands in it, or it could not be read, which Lidarr answers alike.
+    #[must_use]
+    pub const fn empty(&self) -> bool {
+        self.directories.is_empty() && self.files.is_empty()
     }
 }
 

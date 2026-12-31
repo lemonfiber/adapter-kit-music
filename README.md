@@ -8,7 +8,9 @@ by its reference; the request that monitors an album alone or an artist with eve
 album and those that come later, then searches where asked; the root folders and
 profiles a request is made with; and the removal of an album or an artist it holds,
 with its files, excluding nothing from a later import. An album's artist goes with it
-where Lidarr wants no other album of theirs and the house holds none. Lidarr is the
+where Lidarr wants no other album of theirs and the house holds none. It says where the
+files are that such a removal deletes: the file of each track of an album, and an
+artist's whole folder where the artist goes, unless another artist is filed in it. Lidarr is the
 first curator it answers for, in its v1 API, through the client `adapter-kit-servarr`
 holds.
 

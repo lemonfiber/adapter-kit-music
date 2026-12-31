@@ -1,7 +1,7 @@
 //! `music.curate` as a music curator speaking Lidarr's v1 API answers it: albums and
 //! artists found by words a page at a time, one by its MusicBrainz id, asked for at a
-//! root folder and profiles it holds, those root folders and profiles, and one it holds
-//! removed with its files.
+//! root folder and profiles it holds, those root folders and profiles, one it holds
+//! removed with its files, and where those files are.
 
 use adapter_kit_servarr::client::Servarr;
 use async_trait::async_trait;
@@ -14,6 +14,7 @@ use serde::de::DeserializeOwned;
 
 use crate::wire::{Album, Artist, Counted, Folder, Named, Statistics};
 
+mod filing;
 mod removing;
 mod requesting;
 
@@ -234,6 +235,13 @@ impl MusicCurating for Curator {
         match unit {
             MusicUnit::Album => removing::album(self, reference).await,
             MusicUnit::Artist => removing::artist(self, reference).await,
+        }
+    }
+
+    async fn files(&self, unit: MusicUnit, reference: &str) -> Result<Vec<String>, Failure> {
+        match unit {
+            MusicUnit::Album => filing::album(self, reference).await,
+            MusicUnit::Artist => filing::artist(self, reference).await,
         }
     }
 }

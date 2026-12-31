@@ -26,31 +26,10 @@ const NO_SUCH_ARTIST: &str = "it holds no such artist";
 /// Remove the album `reference` names alone with its files, and its artist with it where
 /// Lidarr wants no other album of theirs and the house holds none.
 pub(super) async fn album(curator: &Curator, reference: &str) -> Result<(), Failure> {
-    if !musicbrainz_id(reference) {
-        return Err(curator.refused(NO_SUCH_ALBUM));
-    }
-    let query = form_encoded(&[("foreignAlbumId", reference)]);
-    let found: Vec<Held> = curator
-        .servarr
-        .read(&format!("{ALBUMS}?{query}"), THE_ALBUMS)
-        .await?;
-    let one = only(found, |one| {
-        one.foreign_album_id.as_deref() == Some(reference)
-    })
-    .ok_or_else(|| curator.refused(NO_SUCH_ALBUM))?;
-    let alone = match one.artist_id {
-        Some(by) => {
-            let theirs: Vec<Held> = curator
-                .servarr
-                .read(&format!("{ALBUMS}?artistId={by}"), THE_ALBUMS)
-                .await?;
-            (!theirs
-                .iter()
-                .any(|other| other.id != one.id && other.kept()))
-            .then_some(by)
-        }
-        None => None,
-    };
+    let one = held_album(curator, reference)
+        .await?
+        .ok_or_else(|| curator.refused(NO_SUCH_ALBUM))?;
+    let alone = leaving_with(curator, &one).await?;
     removed(curator, ALBUMS, one.id).await?;
     match alone {
         Some(by) => removed(curator, ARTISTS, by).await,
@@ -60,18 +39,61 @@ pub(super) async fn album(curator: &Curator, reference: &str) -> Result<(), Fail
 
 /// Remove the artist `reference` names with every album and its files.
 pub(super) async fn artist(curator: &Curator, reference: &str) -> Result<(), Failure> {
+    let id = held_artist(curator, reference)
+        .await?
+        .ok_or_else(|| curator.refused(NO_SUCH_ARTIST))?;
+    removed(curator, ARTISTS, id).await
+}
+
+/// The one album Lidarr holds by `reference`, or nothing where it holds none or several.
+pub(super) async fn held_album(
+    curator: &Curator,
+    reference: &str,
+) -> Result<Option<Held>, Failure> {
     if !musicbrainz_id(reference) {
-        return Err(curator.refused(NO_SUCH_ARTIST));
+        return Ok(None);
+    }
+    let query = form_encoded(&[("foreignAlbumId", reference)]);
+    let found: Vec<Held> = curator
+        .servarr
+        .read(&format!("{ALBUMS}?{query}"), THE_ALBUMS)
+        .await?;
+    Ok(only(found, |one| {
+        one.foreign_album_id.as_deref() == Some(reference)
+    }))
+}
+
+/// Lidarr's id for the one artist it holds by `reference`, or nothing where it holds none or
+/// several.
+pub(super) async fn held_artist(
+    curator: &Curator,
+    reference: &str,
+) -> Result<Option<i64>, Failure> {
+    if !musicbrainz_id(reference) {
+        return Ok(None);
     }
     let query = form_encoded(&[("mbId", reference)]);
     let found: Vec<Artist> = curator
         .servarr
         .read(&format!("{ARTISTS}?{query}"), THE_ARTISTS)
         .await?;
-    let id = only(found, |one| one.foreign_artist_id == reference)
-        .and_then(|one| one.id)
-        .ok_or_else(|| curator.refused(NO_SUCH_ARTIST))?;
-    removed(curator, ARTISTS, id).await
+    Ok(only(found, |one| one.foreign_artist_id == reference).and_then(|one| one.id))
+}
+
+/// Lidarr's id for the artist of the album `one` where they are removed with it: Lidarr
+/// wants no other album of theirs and the house holds none.
+pub(super) async fn leaving_with(curator: &Curator, one: &Held) -> Result<Option<i64>, Failure> {
+    let Some(by) = one.artist_id else {
+        return Ok(None);
+    };
+    let theirs: Vec<Held> = curator
+        .servarr
+        .read(&format!("{ALBUMS}?artistId={by}"), THE_ALBUMS)
+        .await?;
+    Ok((!theirs
+        .iter()
+        .any(|other| other.id != one.id && other.kept()))
+    .then_some(by))
 }
 
 /// The one of `found`, where it holds exactly one and `named` holds of it.
