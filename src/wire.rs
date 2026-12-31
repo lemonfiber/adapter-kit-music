@@ -13,6 +13,12 @@ const POSTER: &str = "poster";
 /// What an address published beyond the stack begins with.
 const PUBLISHED: [&str; 2] = ["https://", "http://"];
 
+/// What Lidarr calls the work of reading about artists or an album.
+const READING: [&str; 3] = ["RefreshArtist", "BulkRefreshArtist", "RefreshAlbum"];
+
+/// What Lidarr says of work that has not ended.
+const UNFINISHED: [&str; 2] = ["queued", "started"];
+
 /// How many digits a year is written in at the front of a date.
 const YEAR_DIGITS: usize = 4;
 
@@ -162,6 +168,32 @@ pub struct Contents {
 #[derive(Debug, Clone, Deserialize)]
 pub struct Entry {}
 
+/// A piece of work Lidarr was given.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Command {
+    /// What the work is.
+    #[serde(default)]
+    pub name: String,
+    /// How far it is: queued, started, or one of the ways it ends.
+    #[serde(default)]
+    pub status: String,
+    /// What it was given with.
+    #[serde(default)]
+    pub body: Option<Given>,
+}
+
+/// What a piece of work was given with: the artists or the album it is about.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Given {
+    /// Lidarr's own id for each artist it is about.
+    #[serde(default)]
+    pub artist_ids: Option<Vec<i64>>,
+    /// Lidarr's own id for the album it is about.
+    #[serde(default)]
+    pub album_id: Option<i64>,
+}
+
 /// A quality or metadata profile.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Named {
@@ -204,6 +236,27 @@ impl Contents {
     #[must_use]
     pub const fn empty(&self) -> bool {
         self.directories.is_empty() && self.files.is_empty()
+    }
+}
+
+impl Command {
+    /// Whether it is unfinished and reads about the artist `artist` names or one of `albums`.
+    #[must_use]
+    pub fn reads(&self, artist: Option<i64>, albums: &[i64]) -> bool {
+        READING.contains(&self.name.as_str())
+            && UNFINISHED.contains(&self.status.as_str())
+            && self
+                .body
+                .as_ref()
+                .is_some_and(|given| given.names(artist, albums))
+    }
+}
+
+impl Given {
+    /// Whether it names the artist `artist` does or one of `albums`.
+    fn names(&self, artist: Option<i64>, albums: &[i64]) -> bool {
+        artist.is_some_and(|id| self.artist_ids.iter().flatten().any(|one| *one == id))
+            || self.album_id.is_some_and(|id| albums.contains(&id))
     }
 }
 

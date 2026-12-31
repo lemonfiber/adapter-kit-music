@@ -16,10 +16,11 @@ lemonfiber-adapter-kit = { git = "https://github.com/lemonfiber/lemonfiber", rev
 lemonfiber-ports = { git = "https://github.com/lemonfiber/lemonfiber", rev = "40276df1bf7b7b35db7055c8a9e5ca4a3f33619d" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+tokio = { version = "1", features = ["time"] }
 
 [dev-dependencies]
 lemonfiber-fixtures = { git = "https://github.com/lemonfiber/lemonfiber", rev = "40276df1bf7b7b35db7055c8a9e5ca4a3f33619d" }
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "test-util"] }
 
 [lints.rust]
 unsafe_code = "forbid"

@@ -22,19 +22,55 @@ fn removals(fake: &Fake) -> Vec<String> {
         .collect()
 }
 
-fn album_with(theirs: &'static str) -> Arc<Fake> {
-    Fake::by_rules(vec![
-        (
-            Some(Method::Get),
-            THE_ALBUM,
-            ok(
-                r#"[{"id":7,"foreignAlbumId":"9162580e-5df4-32de-80cc-f45a8d8a9b1d","artistId":4,"monitored":true}]"#,
-            ),
-        ),
-        (Some(Method::Get), THEIR_ALBUMS, ok(theirs)),
-        (Some(Method::Delete), "/album/7?", ok("")),
-        (Some(Method::Delete), "/artist/4?", ok("")),
+const WORK: &str = "/command";
+
+const NO_WORK: &str = "[]";
+
+const HELD_ALBUM: &str = r#"[{"id":7,"foreignAlbumId":"9162580e-5df4-32de-80cc-f45a8d8a9b1d","artistId":4,"monitored":true}]"#;
+
+const HELD_ARTIST: &str = r#"[{"id":4,"foreignArtistId":"b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d","artistName":"The Beatles"}]"#;
+
+const READING_OF_THEM: &str =
+    r#"[{"name":"RefreshArtist","status":"started","body":{"artistIds":[4]}}]"#;
+
+const READING_OF_THEIR_ALBUM: &str =
+    r#"[{"name":"RefreshAlbum","status":"queued","body":{"albumId":8}}]"#;
+
+const STILL_READING: &str =
+    "it is still reading about this artist, so nothing was removed; try again in a moment";
+
+fn holding(work: Vec<Answer>, albums: Vec<Answer>, theirs: &str) -> Arc<Fake> {
+    Fake::by_route_in_turn(vec![
+        (Method::Get, WORK, work),
+        (Method::Get, THE_ALBUM, albums),
+        (Method::Get, THEIR_ALBUMS, vec![ok(theirs)]),
+        (Method::Delete, "/album/7?", vec![ok("")]),
+        (Method::Delete, "/artist/4?", vec![ok("")]),
     ])
+}
+
+fn album_with(theirs: &str) -> Arc<Fake> {
+    holding(vec![ok(NO_WORK)], vec![ok(HELD_ALBUM), ok("[]")], theirs)
+}
+
+fn artist_with(work: Vec<Answer>, artists: Vec<Answer>) -> Arc<Fake> {
+    Fake::by_route_in_turn(vec![
+        (Method::Get, WORK, work),
+        (Method::Get, "/artist?mbId=", artists),
+        (
+            Method::Get,
+            THEIR_ALBUMS,
+            vec![ok(r#"[{"id":7},{"id":8}]"#)],
+        ),
+        (Method::Delete, "/artist/4?", vec![ok("")]),
+    ])
+}
+
+fn looks_at_the_work(fake: &Fake) -> usize {
+    fake.requests()
+        .iter()
+        .filter(|one| one.url.ends_with(WORK))
+        .count()
 }
 
 #[tokio::test]
@@ -77,14 +113,14 @@ async fn an_album_takes_its_artist_with_it_where_nothing_else_of_theirs_is_held(
 
 #[tokio::test]
 async fn an_album_naming_no_artist_is_removed_alone() {
-    let fake = Fake::by_rules(vec![
-        (
-            Some(Method::Get),
-            THE_ALBUM,
+    let fake = holding(
+        vec![ok(NO_WORK)],
+        vec![
             ok(r#"[{"id":7,"foreignAlbumId":"9162580e-5df4-32de-80cc-f45a8d8a9b1d"}]"#),
-        ),
-        (Some(Method::Delete), "/album/7?", ok("")),
-    ]);
+            ok("[]"),
+        ],
+        "[]",
+    );
 
     let removed = curator(&fake).remove(MusicUnit::Album, ABBEY_ROAD).await;
 
@@ -128,13 +164,8 @@ async fn an_album_reference_that_is_no_musicbrainz_id_is_refused_unasked() {
 #[tokio::test]
 async fn an_album_lidarr_will_not_remove_keeps_its_artist() {
     let fake = Fake::by_rules(vec![
-        (
-            Some(Method::Get),
-            THE_ALBUM,
-            ok(
-                r#"[{"id":7,"foreignAlbumId":"9162580e-5df4-32de-80cc-f45a8d8a9b1d","artistId":4}]"#,
-            ),
-        ),
+        (Some(Method::Get), WORK, ok(NO_WORK)),
+        (Some(Method::Get), THE_ALBUM, ok(HELD_ALBUM)),
         (Some(Method::Get), THEIR_ALBUMS, ok(r#"[{"id":7}]"#)),
         (Some(Method::Delete), "/album/7?", Answer::reply(500, "")),
     ]);
@@ -147,16 +178,7 @@ async fn an_album_lidarr_will_not_remove_keeps_its_artist() {
 
 #[tokio::test]
 async fn an_artist_is_removed_with_every_album_and_its_files() {
-    let fake = Fake::by_rules(vec![
-        (
-            Some(Method::Get),
-            "/artist?mbId=b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
-            ok(
-                r#"[{"id":4,"foreignArtistId":"b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d","artistName":"The Beatles"}]"#,
-            ),
-        ),
-        (Some(Method::Delete), "/artist/4?", ok("")),
-    ]);
+    let fake = artist_with(vec![ok(NO_WORK)], vec![ok(HELD_ARTIST), ok("[]")]);
 
     let removed = curator(&fake).remove(MusicUnit::Artist, BEATLES).await;
 
@@ -209,4 +231,63 @@ async fn an_artist_reference_that_is_no_musicbrainz_id_is_refused_unasked() {
         );
     }
     assert!(fake.requests().is_empty());
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_removal_waits_until_lidarr_has_read_about_the_artist() {
+    let album = holding(
+        vec![ok(READING_OF_THEM), ok(READING_OF_THEM), ok(NO_WORK)],
+        vec![ok(HELD_ALBUM), ok("[]")],
+        "[]",
+    );
+    let artist = artist_with(
+        vec![ok(READING_OF_THEIR_ALBUM), ok(READING_OF_THEM), ok(NO_WORK)],
+        vec![ok(HELD_ARTIST), ok("[]")],
+    );
+
+    let of_album = curator(&album).remove(MusicUnit::Album, ABBEY_ROAD).await;
+    let of_artist = curator(&artist).remove(MusicUnit::Artist, BEATLES).await;
+
+    assert!(of_album.is_ok(), "{of_album:?}");
+    assert!(of_artist.is_ok(), "{of_artist:?}");
+    for fake in [&album, &artist] {
+        assert_eq!(looks_at_the_work(fake), 3);
+        let urls: Vec<String> = fake.requests().into_iter().map(|one| one.url).collect();
+        let last_look = urls.iter().rposition(|url| url.ends_with(WORK));
+        let first_removal = urls.iter().position(|url| url.contains("deleteFiles"));
+        assert!(last_look < first_removal, "{urls:?}");
+    }
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_removal_is_refused_with_nothing_removed_where_lidarr_reads_on() {
+    let album = holding(vec![ok(READING_OF_THEM)], vec![ok(HELD_ALBUM)], "[]");
+    let artist = artist_with(vec![ok(READING_OF_THEIR_ALBUM)], vec![ok(HELD_ARTIST)]);
+
+    let of_album = curator(&album).remove(MusicUnit::Album, ABBEY_ROAD).await;
+    let of_artist = curator(&artist).remove(MusicUnit::Artist, BEATLES).await;
+
+    assert_eq!(refused(of_album.err()), STILL_READING);
+    assert_eq!(refused(of_artist.err()), STILL_READING);
+    assert!(removals(&album).is_empty() && removals(&artist).is_empty());
+}
+
+#[tokio::test]
+async fn what_lidarr_puts_back_is_not_said_to_be_gone() {
+    let album = holding(vec![ok(NO_WORK)], vec![ok(HELD_ALBUM)], "[]");
+    let artist = artist_with(vec![ok(NO_WORK)], vec![ok(HELD_ARTIST)]);
+
+    let of_album = curator(&album).remove(MusicUnit::Album, ABBEY_ROAD).await;
+    let of_artist = curator(&artist).remove(MusicUnit::Artist, BEATLES).await;
+
+    assert_eq!(
+        refused(of_album.err()),
+        "it put the album back as it was removed; try again in a moment"
+    );
+    assert_eq!(
+        refused(of_artist.err()),
+        "it put the artist back as they were removed; try again in a moment"
+    );
+    assert_eq!(removals(&album).len(), 2);
+    assert_eq!(removals(&artist).len(), 1);
 }

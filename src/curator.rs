@@ -17,6 +17,7 @@ use crate::wire::{Album, Artist, Counted, Folder, Named, Statistics};
 mod filing;
 mod removing;
 mod requesting;
+mod settling;
 
 /// How many candidates one page of a lookup holds.
 const PAGE: usize = 20;

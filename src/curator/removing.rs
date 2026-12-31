@@ -1,12 +1,13 @@
 //! Removing what Lidarr holds with its files, excluding nothing from a later import: an
 //! album alone, with its artist where Lidarr wants nothing else of theirs and the house
-//! holds none of it, or an artist with every album.
+//! holds none of it, or an artist with every album. Nothing is removed while Lidarr reads
+//! about it, and what Lidarr puts back all the same is not said to be gone.
 
 use lemonfiber_adapter_kit::endpoint::form_encoded;
 use lemonfiber_ports::http::Method;
 use lemonfiber_ports::service::Failure;
 
-use super::{Curator, ALBUMS, ARTISTS, THE_ALBUMS, THE_ARTISTS};
+use super::{settling, Curator, ALBUMS, ARTISTS, THE_ALBUMS, THE_ARTISTS};
 use crate::wire::{Artist, Held};
 
 /// What a removal tells Lidarr: take the files with it and exclude nothing from a later
@@ -23,16 +24,26 @@ const NO_SUCH_ALBUM: &str = "it holds no such album";
 /// Said where Lidarr holds no artist by the reference.
 const NO_SUCH_ARTIST: &str = "it holds no such artist";
 
+/// Said where Lidarr holds the album again right after its removal.
+const ALBUM_BACK: &str = "it put the album back as it was removed; try again in a moment";
+
+/// Said where Lidarr holds the artist again right after their removal.
+const ARTIST_BACK: &str = "it put the artist back as they were removed; try again in a moment";
+
 /// Remove the album `reference` names alone with its files, and its artist with it where
 /// Lidarr wants no other album of theirs and the house holds none.
 pub(super) async fn album(curator: &Curator, reference: &str) -> Result<(), Failure> {
     let one = held_album(curator, reference)
         .await?
         .ok_or_else(|| curator.refused(NO_SUCH_ALBUM))?;
+    settling::settled(curator, one.artist_id, &[one.id]).await?;
     let alone = leaving_with(curator, &one).await?;
     removed(curator, ALBUMS, one.id).await?;
-    match alone {
-        Some(by) => removed(curator, ARTISTS, by).await,
+    if let Some(by) = alone {
+        removed(curator, ARTISTS, by).await?;
+    }
+    match held_album(curator, reference).await? {
+        Some(_) => Err(curator.refused(ALBUM_BACK)),
         None => Ok(()),
     }
 }
@@ -42,7 +53,25 @@ pub(super) async fn artist(curator: &Curator, reference: &str) -> Result<(), Fai
     let id = held_artist(curator, reference)
         .await?
         .ok_or_else(|| curator.refused(NO_SUCH_ARTIST))?;
-    removed(curator, ARTISTS, id).await
+    let theirs: Vec<i64> = albums_of(curator, id)
+        .await?
+        .iter()
+        .map(|one| one.id)
+        .collect();
+    settling::settled(curator, Some(id), &theirs).await?;
+    removed(curator, ARTISTS, id).await?;
+    match held_artist(curator, reference).await? {
+        Some(_) => Err(curator.refused(ARTIST_BACK)),
+        None => Ok(()),
+    }
+}
+
+/// Every album Lidarr lists of the artist with its own id `by`.
+async fn albums_of(curator: &Curator, by: i64) -> Result<Vec<Held>, Failure> {
+    curator
+        .servarr
+        .read(&format!("{ALBUMS}?artistId={by}"), THE_ALBUMS)
+        .await
 }
 
 /// The one album Lidarr holds by `reference`, or nothing where it holds none or several.
@@ -86,10 +115,7 @@ pub(super) async fn leaving_with(curator: &Curator, one: &Held) -> Result<Option
     let Some(by) = one.artist_id else {
         return Ok(None);
     };
-    let theirs: Vec<Held> = curator
-        .servarr
-        .read(&format!("{ALBUMS}?artistId={by}"), THE_ALBUMS)
-        .await?;
+    let theirs = albums_of(curator, by).await?;
     Ok((!theirs
         .iter()
         .any(|other| other.id != one.id && other.kept()))
