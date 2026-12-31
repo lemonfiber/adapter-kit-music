@@ -19,7 +19,7 @@ dependencies = [
 [[package]]
 name = "adapter-kit-servarr"
 version = "0.18.0"
-source = "git+https://github.com/lemonfiber/adapter-kit-servarr?rev=81b0b189d2d61216ceb07e0b40af2eb32ae9705d#81b0b189d2d61216ceb07e0b40af2eb32ae9705d"
+source = "git+https://github.com/lemonfiber/adapter-kit-servarr?rev=4a711c3b6f5a856851aa628a8449014836e259ac#4a711c3b6f5a856851aa628a8449014836e259ac"
 dependencies = [
  "async-trait",
  "jiff",
