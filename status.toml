@@ -1,0 +1,16 @@
+# What this repository implements, one row per requirement (OPS-R74).
+#
+# `done` means this repository's share of the requirement is finished, `partial` that
+# its share is started and not finished, `open` that nothing here meets it yet. A
+# requirement is met only where a searched repository records it `done` and none
+# records it `partial` or `open` (ADR-0065). The release gate and the no-stubs gate
+# read this file; a pull request that changes whether a requirement is met changes its
+# row.
+#
+# A crate the adapter of a music curator is built on: it speaks for no service of its own
+# and holds no recording, so what that adapter declares and records is its own.
+
+requirement = [
+  { id = "ARCH-R395", state = "done", evidence = ["src/curator.rs", "src/curator/tests.rs::a_lookup_answers_a_page_at_a_time_and_says_where_the_next_begins", "src/curator/tests.rs::an_artist_page_answers_a_page_at_a_time", "src/curator/tests.rs::one_candidate_is_read_by_its_reference_and_nothing_where_the_catalogue_holds_none", "src/curator/tests.rs::an_album_lidarr_holds_none_of_is_added_alone_under_its_artist_and_searched_for", "src/curator/tests.rs::an_artist_lidarr_holds_none_of_is_added_with_every_album_and_searched_for", "src/curator/tests.rs::the_profiles_are_the_root_folders_quality_and_metadata_profiles_it_holds", "src/curator/removing/tests.rs::an_album_takes_its_artist_with_it_where_nothing_else_of_theirs_is_held", "src/curator/removing/tests.rs::an_artist_is_removed_with_every_album_and_its_files"] },
+  { id = "ARCH-R1100", state = "done", evidence = ["src/curator/filing.rs", "src/curator/filing/tests.rs::an_album_whose_artist_stays_is_the_files_of_its_tracks", "src/curator/filing/tests.rs::an_album_taking_its_artist_along_is_their_whole_folder_and_what_is_filed_elsewhere", "src/curator/filing/tests.rs::an_artist_is_their_whole_folder", "src/curator/filing/tests.rs::what_lidarr_does_not_hold_has_no_file", "src/curator/filing/tests.rs::a_folder_lidarr_reads_nothing_in_while_it_holds_files_of_the_artist_is_not_known"] },
+]
